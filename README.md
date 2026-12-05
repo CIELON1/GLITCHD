@@ -8,7 +8,7 @@ Originally developed for Linux and Hyprland, GLITCHD is now also available as an
 
 ## Features
 
-- **Melodic Glitches** — Up to 16 independent horizontal distortions triggered by melodic changes.
+- **Melodic Glitches** — Up to 32 independent horizontal distortions triggered by melodic changes.
 - **Digital Rain** — Falling digital characters reacting to percussion, cymbals and hi-hats.
 - **Bass Glow** — Smooth ambient edge lighting responding to sustained low frequencies.
 - **Kick Response** — Independent bass pulses synchronized with low-frequency transients.
