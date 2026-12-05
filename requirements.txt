@@ -1,0 +1,4 @@
+PySide6>=6.8,<7
+numpy>=1.26,<3
+PyAudioWPatch>=0.2.12.7,<0.3
+dxcam==0.3.0
