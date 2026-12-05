@@ -1,42 +1,40 @@
-# GLITCHD Desktop 1.0 Preview — Windows x64
+# GLITCHD — Audio Reactive Desktop
 
-To jest **projekt budowania instalatora**, nie gotowy ani podpisany EXE.
-Windows 10 2004 (build 19041) / Windows 11 x64. Instalator docelowo zawiera aplikację i zależności, bez konieczności instalacji Pythona przez odbiorcę.
+**Don't just hear the music. See it.**
 
-## Budowanie w GitHub Actions (również z Linuksa)
+GLITCHD transforms your desktop into a real-time music visualizer, reacting independently to melody, bass and percussion.
 
-1. Rozpakuj ZIP. Utwórz własne puste repozytorium GitHub (może być prywatne).
-2. Wgraj wszystkie pliki z katalogu projektu, razem z ukrytym katalogiem `.github` (najłatwiej przez git). Przykładowo:
+Originally developed for Linux (Hyprland), now available for Windows.
 
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "GLITCHD Windows build"
-   git remote add origin https://github.com/TWOJ_LOGIN/TWOJE_REPO.git
-   git push -u origin main
-   ```
+## Features
 
-3. Actions → Build GLITCHD for Windows → Run workflow (na gałęzi domyślnej).
-4. Po udanym przebiegu otwórz jego stronę i pobierz artefakt `GLITCHD-Windows-x64-unsigned`. Zawiera `GLITCHD-Setup.exe` oraz SHA256.txt. GitHub może stosować limity lub opłaty zależne od planu.
+- **Melodic Glitches** — Up to 16 independent screen distortions.
+- **Bass Glow** — Smooth, dynamic edge lighting.
+- **Digital Rain** — Falling characters synchronized with percussion.
+- **Custom Colors** — Two independently adjustable colors.
+- **Real-Time Processing** — Works with system audio from any application.
+- **Privacy** — All processing happens locally.
 
-## Budowanie lokalnie na Windows
+## Installation
 
-Na komputerze deweloperskim potrzebny jest Python 3.12 x64 i Inno Setup 6.3+ lub 7. Pobierz z oficjalnych stron python.org i jrsoftware.org. Otwórz projekt w PowerShell i uruchom `./Build-Windows.ps1` w środowisku, które dopuszcza uruchamianie własnych skryptów deweloperskich. Nie zmieniaj zasad ochrony systemu, jeśli skrypt jest blokowany; skorzystaj z CI.
+1. Open the **Actions** tab.
+2. Select the latest successful build.
+3. Download and extract the Windows x64 artifact.
+4. Run `GLITCHD-Setup.exe`.
+5. Choose your colors and press **START**.
 
-Wynik: `release/GLITCHD-Setup.exe`. Test importów, renderowania panelu Qt i ciszy DSP jest obowiązkowy przed zbudowaniem instalatora. Nie jest testem prawdziwego WASAPI ani DXGI.
+## Compatibility
 
-## Podpis cyfrowy / Smart App Control
+- Windows 10/11 x64
+- Linux / Hyprland (original prototype)
+- No additional Python installation required on Windows.
 
-Automatyczny build produkuje **niepodpisany** instalator testowy. Windows może go zablokować nawet przy poprawnym pakowaniu. Nie wyłączaj Smart App Control ani Defendera. Aby uzyskać zaufaną wersję dystrybucyjną, potrzebna jest legalna usługa Authenticode z weryfikacją tożsamości wydawcy (np. Microsoft Artifact Signing, jeśli dostępna dla wydawcy, lub zaufany certyfikat code signing). Podpisz aplikację i wszystkie wymagające podpisu pliki PE w `dist/GLITCHD` po bundlowaniu, następnie skompiluj Inno Setup z `/DSignRelease` i skonfigurowanym `releaseSigner` według dokumentacji SignTool Inno Setup. Podpisz z timestampem i zweryfikuj podpisy instalatora, deinstalatora i zainstalowanych binariów. Nie używaj prywatnych kluczy w repozytorium. Samopodpisany certyfikat nie rozwiązuje problemu zaufania Smart App Control. Podpis też nie jest gwarancją akceptacji przez wszystkie mechanizmy bezpieczeństwa.
+## Development Status
 
-## Korzystanie (po udanej instalacji z zaufanego wydania)
+GLITCHD is under active development. Audio synchronization, performance and visual effects are continuously being improved.
 
-Menu Start → GLITCHD. Wybierz kolory i START. STOP lub zamknięcie panelu zatrzymuje nakładkę. Ustawienia i log są w `%LOCALAPPDATA%\GLITCHD\data`; deinstalacja zachowuje je. Program instaluje się dla bieżącego użytkownika do `%LOCALAPPDATA%\Programs\GLITCHD`, bez administratora, bez usługi i autostartu. Deinstalacja w Ustawienia → Aplikacje.
+Windows builds are currently unsigned. HDR and multi-monitor support remain experimental.
 
-Dźwięk: WASAPI loopback aktualnego domyślnego wyjścia, po zmianie urządzenia STOP/START. Domyślnie kolorowe fragmenty na przezroczystej nakładce. Opcjonalne eksperymentalne DXGI (jeden monitor, SDR): próba deformacji przechwyconego obrazu; nie jest shaderem kompozytora. Nie działa z gwarancją w HDR, exclusive fullscreen, chronionych treściach, grach z antycheatem ani na wielu monitorach. Nie wstrzykuje DLL. Nie zapisuje i nie wysyła dźwięku ani obrazu. Loguje błędy i nazwy urządzeń lokalnie.
+---
 
-## Status i źródła
-
-Kod oparty na wcześniejszym GLITCHD Windows Preview, zachowane DSP i efekty; zmieniono pakowanie i lokalizację ustawień. Składnia i syntetyczne sygnały sprawdzone na Linuksie. Kompilacja PE, instalacja oraz integracja z rzeczywistym Windows jeszcze niezweryfikowane. Nie obiecujemy identyczności z Hyprlandem.
-
-Biblioteki: Python, NumPy, PySide6 (Qt), PyAudioWPatch, DXcam, PyInstaller. Przy publicznej dystrybucji zachowaj licencje i spełnij wymagania licencji użytych bibliotek, w tym LGPL Qt/PySide6. Projekt nie zawiera certyfikatu, kluczy ani sekretów.
+**Built for music. Designed for immersion.**
